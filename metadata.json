@@ -4,7 +4,7 @@
     "KPlugin": {
         "Id": "com.jilles.sysresumo",
         "Name": "Resumo do Sistema",
-        "Description": "Resumo de CPU, mem\u00f3ria, disco, temperaturas e GPU",
+        "Description": "Resumo de CPU, memória, disco, temperaturas e GPU",
         "Icon": "utilities-system-monitor",
         "Category": "System Information",
         "Version": "0.1.0",
