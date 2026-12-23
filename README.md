@@ -1,4 +1,4 @@
-# Resumo do Sistema
+# System Glance
 
 A panel widget that shows a system summary (CPU, memory, disk, temperatures and NVIDIA GPU) in a popup next to its icon.
 
@@ -23,7 +23,6 @@ A KDE Plasma 6 widget. It follows your system theme, colors, fonts, icons and lo
 - **Temperatures**: CPU package temperature (`coretemp`/`k10temp`), using the theme's warning and error colors above 75 °C and 90 °C.
 - **NVIDIA GPU**: temperature, usage and VRAM. If the GPU is runtime-suspended, the widget reports it as sleeping and **does not wake it**. Calling `nvidia-smi` would power it up and drain the battery.
 - Refreshes every 5 seconds (configurable). In horizontal panels it can show the CPU usage next to the icon.
-- The UI is in Brazilian Portuguese.
 <!-- /pw:features -->
 
 ## Requirements
@@ -38,19 +37,19 @@ A KDE Plasma 6 widget. It follows your system theme, colors, fonts, icons and lo
 
 From a release:
 
-1. Download the latest `.plasmoid` file from [Releases](https://github.com/jillesmc/plasma-sysresumo/releases).
+1. Download the latest `.plasmoid` file from [Releases](https://github.com/jillesmc/plasma-systemglance/releases).
 2. Install it:
    ```sh
-   kpackagetool6 -t Plasma/Applet -i com.jilles.sysresumo-*.plasmoid
+   kpackagetool6 -t Plasma/Applet -i com.jilles.systemglance-*.plasmoid
    ```
    Or use *Add Widgets… → Get New → Install Widget From Local File…*.
-3. Right-click your panel or desktop → *Add Widgets…* → search for **Resumo do Sistema**.
+3. Right-click your panel or desktop → *Add Widgets…* → search for **System Glance**.
 
 From source:
 
 ```sh
-git clone https://github.com/jillesmc/plasma-sysresumo.git
-kpackagetool6 -t Plasma/Applet -i plasma-sysresumo
+git clone https://github.com/jillesmc/plasma-systemglance.git
+kpackagetool6 -t Plasma/Applet -i plasma-systemglance
 ```
 
 To upgrade, use `kpackagetool6 -t Plasma/Applet -u <path>`. Then run

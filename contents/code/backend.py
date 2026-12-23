@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""System summary backend for com.jilles.sysresumo.
+"""System summary backend for com.jilles.systemglance.
 
 Contract: stdlib only; prints ONE JSON object with raw values (bytes, %,
 degrees C, booleans); errors go to stderr with a non-zero exit. The QML side

@@ -14,17 +14,17 @@ KCM.SimpleKCM {
     Kirigami.FormLayout {
         QQC2.SpinBox {
             id: intervalSpin
-            Kirigami.FormData.label: i18n("Atualizar a cada:")
+            Kirigami.FormData.label: i18n("Refresh every:")
             from: 1
             to: 3600
-            textFromValue: (value, locale) => i18np("%1 segundo", "%1 segundos", value)
+            textFromValue: (value, locale) => i18np("%1 second", "%1 seconds", value)
             valueFromText: (text, locale) => parseInt(text)
         }
 
         QQC2.CheckBox {
             id: showTextCheck
-            Kirigami.FormData.label: i18n("Painel:")
-            text: i18n("Mostrar uso da CPU ao lado do ícone")
+            Kirigami.FormData.label: i18n("Panel:")
+            text: i18n("Show CPU usage next to the icon")
         }
     }
 }

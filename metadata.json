@@ -2,9 +2,9 @@
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.0",
     "KPlugin": {
-        "Id": "com.jilles.sysresumo",
-        "Name": "Resumo do Sistema",
-        "Description": "Resumo de CPU, memória, disco, temperaturas e GPU",
+        "Id": "com.jilles.systemglance",
+        "Name": "System Glance",
+        "Description": "CPU, memory, disk, temperature and GPU summary at a glance",
         "Icon": "utilities-system-monitor",
         "Category": "System Information",
         "Version": "0.1.0",

@@ -36,12 +36,12 @@ PlasmoidItem {
 
     toolTipMainText: Plasmoid.title
     toolTipSubText: errorText !== "" ? errorText
-        : payload ? i18n("CPU %1 · RAM %2 de %3", cpuText, fmtBytes(payload.memory.used), fmtBytes(payload.memory.total))
-        : i18n("Carregando…")
+        : payload ? i18n("CPU %1 · RAM %2 of %3", cpuText, fmtBytes(payload.memory.used), fmtBytes(payload.memory.total))
+        : i18n("Loading…")
 
     Plasmoid.contextualActions: [
         PlasmaCore.Action {
-            text: i18n("Atualizar agora")
+            text: i18n("Refresh now")
             icon.name: "view-refresh"
             onTriggered: root.refresh()
         }
@@ -56,14 +56,14 @@ PlasmoidItem {
         onNewData: (sourceName, data) => {
             disconnectSource(sourceName);
             if (data["exit code"] !== 0) {
-                root.errorText = (data["stderr"] || i18n("O backend terminou com código %1", data["exit code"])).trim();
+                root.errorText = (data["stderr"] || i18n("Backend exited with code %1", data["exit code"])).trim();
                 return;
             }
             try {
                 root.payload = JSON.parse(data["stdout"]);
                 root.errorText = "";
             } catch (e) {
-                root.errorText = i18n("Saída inválida do backend: %1", String(e));
+                root.errorText = i18n("Invalid backend output: %1", String(e));
             }
         }
     }
@@ -166,7 +166,7 @@ PlasmoidItem {
                 PlasmaComponents3.ToolButton {
                     icon.name: "view-refresh"
                     display: PlasmaComponents3.AbstractButton.IconOnly
-                    text: i18n("Atualizar agora")
+                    text: i18n("Refresh now")
                     onClicked: root.refresh()
                     PlasmaComponents3.ToolTip.text: text
                     PlasmaComponents3.ToolTip.visible: hovered
@@ -190,7 +190,7 @@ PlasmoidItem {
                     Layout.fillWidth: true
                     Layout.margins: Kirigami.Units.largeSpacing
                     iconName: "dialog-warning"
-                    text: i18n("Não foi possível ler os dados do sistema")
+                    text: i18n("Could not read system data")
                     explanation: root.errorText
                 }
 
@@ -200,25 +200,25 @@ PlasmoidItem {
                     Layout.margins: Kirigami.Units.largeSpacing
                     spacing: Kirigami.Units.largeSpacing
 
-                    Kirigami.Heading { level: 4; text: i18n("Processador") }
+                    Kirigami.Heading { level: 4; text: i18n("Processor") }
                     UsageRow {
-                        title: i18n("Uso da CPU")
+                        title: i18n("CPU usage")
                         detail: root.payload ? root.fmtPercent(root.payload.cpu.percent) : ""
                         value: root.payload ? root.payload.cpu.percent / 100 : 0
                     }
                     ValueRow {
-                        title: i18n("Carga média (1 / 5 / 15 min)")
+                        title: i18n("Load average (1 / 5 / 15 min)")
                         value: root.payload
                             ? root.payload.cpu.load.map(v => Number(v).toLocaleString(root.locale, "f", 2)).join(" / ")
                             : ""
                     }
 
                     Kirigami.Separator { Layout.fillWidth: true }
-                    Kirigami.Heading { level: 4; text: i18n("Memória") }
+                    Kirigami.Heading { level: 4; text: i18n("Memory") }
                     UsageRow {
                         title: i18n("RAM")
                         detail: root.payload
-                            ? i18n("%1 de %2", root.fmtBytes(root.payload.memory.used), root.fmtBytes(root.payload.memory.total))
+                            ? i18n("%1 of %2", root.fmtBytes(root.payload.memory.used), root.fmtBytes(root.payload.memory.total))
                             : ""
                         value: root.payload ? root.ratio(root.payload.memory.used, root.payload.memory.total) : 0
                     }
@@ -226,47 +226,47 @@ PlasmoidItem {
                         visible: root.payload !== null && root.payload.memory.swapTotal > 0
                         title: i18n("Swap")
                         detail: root.payload
-                            ? i18n("%1 de %2", root.fmtBytes(root.payload.memory.swapUsed), root.fmtBytes(root.payload.memory.swapTotal))
+                            ? i18n("%1 of %2", root.fmtBytes(root.payload.memory.swapUsed), root.fmtBytes(root.payload.memory.swapTotal))
                             : ""
                         value: root.payload ? root.ratio(root.payload.memory.swapUsed, root.payload.memory.swapTotal) : 0
                     }
 
                     Kirigami.Separator { Layout.fillWidth: true }
-                    Kirigami.Heading { level: 4; text: i18n("Disco") }
+                    Kirigami.Heading { level: 4; text: i18n("Disk") }
                     Repeater {
                         model: root.payload ? root.payload.disks : []
                         delegate: UsageRow {
                             required property var modelData
                             title: modelData.mount
-                            detail: i18n("%1 de %2", root.fmtBytes(modelData.used), root.fmtBytes(modelData.total))
+                            detail: i18n("%1 of %2", root.fmtBytes(modelData.used), root.fmtBytes(modelData.total))
                             value: root.ratio(modelData.used, modelData.total)
                         }
                     }
 
                     Kirigami.Separator { Layout.fillWidth: true }
-                    Kirigami.Heading { level: 4; text: i18n("Temperaturas e GPU") }
+                    Kirigami.Heading { level: 4; text: i18n("Temperatures and GPU") }
                     ValueRow {
-                        title: i18n("Temperatura da CPU")
-                        value: root.payload && root.payload.cpuTemp !== null ? root.fmtTemp(root.payload.cpuTemp) : i18n("indisponível")
+                        title: i18n("CPU temperature")
+                        value: root.payload && root.payload.cpuTemp !== null ? root.fmtTemp(root.payload.cpuTemp) : i18n("n/a")
                         valueColor: root.payload && root.payload.cpuTemp !== null
                             ? root.tempColor(root.payload.cpuTemp) : Kirigami.Theme.disabledTextColor
                     }
                     ValueRow {
                         readonly property var gpu: root.payload ? root.payload.gpu : null
                         visible: gpu !== null
-                        title: gpu && gpu.name ? gpu.name : i18n("GPU NVIDIA")
+                        title: gpu && gpu.name ? gpu.name : i18n("NVIDIA GPU")
                         value: !gpu ? ""
-                            : !gpu.active ? i18n("Dormindo (economia de energia)")
+                            : !gpu.active ? i18n("Sleeping (power saving)")
                             : gpu.temp !== null ? root.fmtTemp(gpu.temp)
-                            : i18n("Ativa")
+                            : i18n("Active")
                         valueColor: gpu && gpu.active && gpu.temp !== null
                             ? root.tempColor(gpu.temp) : Kirigami.Theme.disabledTextColor
                     }
                     UsageRow {
                         readonly property var gpu: root.payload ? root.payload.gpu : null
                         visible: gpu !== null && gpu.active && gpu.util !== null
-                        title: i18n("Uso da GPU")
-                        detail: visible ? i18n("%1 · VRAM %2 de %3", root.fmtPercent(gpu.util),
+                        title: i18n("GPU usage")
+                        detail: visible ? i18n("%1 · VRAM %2 of %3", root.fmtPercent(gpu.util),
                                                root.fmtBytes(gpu.memUsed), root.fmtBytes(gpu.memTotal)) : ""
                         value: visible ? gpu.util / 100 : 0
                     }
